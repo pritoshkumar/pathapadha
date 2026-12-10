@@ -226,6 +226,9 @@ footer {
   .nav-right .nav-link { display: none; }
 }
 </style>
+<!-- pp-theme -->
+<link rel="stylesheet" href="./assets/css/pp.css?v=3">
+<script src="./assets/js/pp.js?v=3" defer></script>
 </head>
 <body>
 
@@ -255,6 +258,16 @@ footer {
     <p class="hero-desc">
       ଓଡ଼ିଆ-ମାଧ୍ୟମ ଛାତ୍ରଛାତ୍ରୀଙ୍କ ପାଇଁ ମାଗଣା ପାଠ, ୱାର୍କସିଟ୍ ଏବଂ ଅଭ୍ୟାସ — କୌଣସି ଲଗଇନ୍ ନାହିଁ, କୌଣସି ମୂଲ୍ୟ ନାହିଁ, ଯେକୌଣସି ଫୋନରେ କାମ କରେ।
     </p>
+    <!-- REVIEW NEEDED -->
+    <button type="button" class="pp-searchbar" data-pp-search>
+      <span class="pp-searchbar-icon">🔍</span>
+      <span class="pp-searchbar-text">Search any topic — try "fractions" or "ଆଲୋକ"</span>
+    </button>
+    <div class="pp-jump" role="navigation" aria-label="Jump to class">
+      <span class="pp-jump-label">Jump to class</span>
+      <a href="class-1/index.html">1</a><a href="class-2/index.html">2</a><a href="class-3/index.html">3</a><a href="class-4/index.html">4</a><a href="class-5/index.html">5</a><a href="class-6/index.html">6</a><a href="class-7/index.html">7</a><a href="class-8/index.html">8</a><a href="class-9/index.html">9</a><a href="class-10/index.html">10</a><a href="class-11/index.html">11</a><a href="class-12/index.html">12</a>
+    </div>
+    <div id="ppContinue" class="pp-continue" hidden></div>
     <div class="hero-pills">
       <div class="pill">📱 Any Phone</div>
       <div class="pill">🖨️ Printable</div>
@@ -334,6 +347,7 @@ footer {
   <span class="footer-copy">Made with ♥ for Odia children everywhere</span>
 </footer>
 
+<script src="assets/js/pp-index.js"></script>
 <script>
 const classes = [
   { num:1,  odia:'ପ୍ରଥମ ଶ୍ରେଣୀ',  eng:'Class 1',  emoji:'🌱', color:'#FF6B6B', bg:'#FFF0F0', subjects:['Odia','Math','English','EVS'],           live:['Odia','Math','English','EVS'] },
@@ -352,16 +366,32 @@ const classes = [
 
 const grid = document.getElementById('classGrid');
 
+// Subject chip -> subject hub, looked up in the generated page index (assets/js/pp-index.js)
+var SUBJ_ALIAS = { SS: 'Social Studies', Math: 'Math', EVS: 'EVS' };
+function subjectHref(num, label) {
+  var I = window.PP_INDEX || [], name = SUBJ_ALIAS[label] || label;
+  for (var i = 0; i < I.length; i++) {
+    var x = I[i];
+    if (x[1] !== num) continue;
+    if (x[2] === 's' && x[5] === name && !x[6]) return x[0];   // subject hub
+    if (x[2] === 'r' && x[6] === name) return x[0];            // Class 11-12 stream hub
+  }
+  return '';
+}
+
 classes.forEach(function(c) {
   var isLive = c.live.length > 0;
-  var el = document.createElement(isLive ? 'a' : 'div');
-  if (isLive) el.href = 'class-' + c.num + '/index.html';
+  // Card is a div with a stretched main link, so each subject chip can link straight to its subject
+  var el = document.createElement('div');
+  el.id = 'class-' + c.num;
   el.className = 'class-card ' + (isLive ? 'live' : 'soon');
   el.style.setProperty('--c',   c.color);
   el.style.setProperty('--cbg', c.bg);
 
   var subjHTML = c.subjects.map(function(s) {
-    return '<span class="card-subj' + (c.live.indexOf(s) > -1 ? ' live-subj' : '') + '">' + s + '</span>';
+    var live = c.live.indexOf(s) > -1, href = live && subjectHref(c.num, s);
+    if (href) return '<a class="card-subj live-subj pp-chip-link" href="' + href + '">' + s + '</a>';
+    return '<span class="card-subj' + (live ? ' live-subj' : '') + '">' + s + '</span>';
   }).join('');
 
   el.innerHTML =
@@ -370,7 +400,7 @@ classes.forEach(function(c) {
       '<div class="card-num">Class ' + c.num + '</div>' +
     '</div>' +
     '<div>' +
-      '<div class="card-name-or">' + c.odia + '</div>' +
+      (isLive ? '<a class="card-name-or pp-stretch" href="class-' + c.num + '/index.html">' + c.odia + '</a>' : '<div class="card-name-or">' + c.odia + '</div>') +
       '<div class="card-name-en">' + c.eng + '</div>' +
     '</div>' +
     '<div class="card-subjects">' + subjHTML + '</div>' +

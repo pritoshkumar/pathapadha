@@ -201,8 +201,8 @@ footer {
 }
 </style>
 <!-- pp-theme -->
-<link rel="stylesheet" href="../assets/css/pp.css?v=2">
-<script src="../assets/js/pp.js?v=2" defer></script>
+<link rel="stylesheet" href="../assets/css/pp.css?v=3">
+<script src="../assets/js/pp.js?v=3" defer></script>
 </head>
 <body>
 
@@ -253,6 +253,7 @@ var subjects = [
     topics: ['ବର୍ଣ୍ଣବୋଧ','ମାତ୍ରା','ଶବ୍ଦ','ବାକ୍ୟ','ଛଡ଼ା'],
     liveTopics: ['ବର୍ଣ୍ଣବୋଧ','ମାତ୍ରା','ଶବ୍ଦ','ବାକ୍ୟ','ଛଡ଼ା'],
     href: 'odia/index.html',
+    topicHrefs: ['barnabodha.html','matras.html','words.html','sentences.html','rhymes.html'],
     live: true,
     progress: '5 of 5 topics'
   },
@@ -266,6 +267,7 @@ var subjects = [
     topics: ['ସଂଖ୍ୟା ୧-୨୦','ଗଣତି','କ୍ରମ','ଯୋଗ ବିୟୋଗ','ଆକୃତି','ପ୍ୟାଟର୍ନ'],
     liveTopics: ['ସଂଖ୍ୟା ୧-୨୦','ଗଣତି','କ୍ରମ','ଯୋଗ ବିୟୋଗ','ଆକୃତି','ପ୍ୟାଟର୍ନ'],
     href: 'math/index.html',
+    topicHrefs: ['numbers.html','counting.html','order.html','addsub.html','shapes.html','patterns.html'],
     live: true,
     progress: '6 of 6 topics'
   },
@@ -279,6 +281,7 @@ var subjects = [
     topics: ['A-Z Alphabets','Words','Sentences','Rhymes'],
     liveTopics: ['A-Z Alphabets','Words','Sentences','Rhymes'],
     href: 'english/index.html',
+    topicHrefs: ['alphabets.html','words.html','sentences.html','rhymes.html'],
     live: true,
     progress: '4 of 4 topics'
   },
@@ -292,6 +295,7 @@ var subjects = [
     topics: ['ପରିବାର','ଘର','ଶରୀର','ଗଛ','ଜନ୍ତୁ'],
     liveTopics: ['ପରିବାର','ଘର','ଶରୀର','ଗଛ','ଜନ୍ତୁ'],
     href: 'evs/index.html',
+    topicHrefs: ['family.html','home.html','body.html','plants.html','animals.html'],
     live: true,
     progress: '5 of 5 topics'
   }
@@ -300,14 +304,17 @@ var subjects = [
 var grid = document.getElementById('subjectGrid');
 
 subjects.forEach(function(s) {
-  var el = document.createElement(s.live ? 'a' : 'div');
-  if (s.live) el.href = s.href;
+  // Card is a div with a stretched main link, so each topic chip can be its own link (one tap to a topic)
+  var el = document.createElement('div');
   el.className = 'subject-card ' + (s.live ? 'live' : 'soon');
   el.style.setProperty('--sc',   s.color);
   el.style.setProperty('--scbg', s.bg);
 
   var topicsHTML = s.topics.map(function(t) {
     var on = s.liveTopics.indexOf(t) > -1;
+    var dir = s.href.replace('index.html', '');
+    var i = s.topics.indexOf(t);
+    if (on && s.topicHrefs && s.topicHrefs[i]) return '<a class="topic-tag pp-chip-link" href="' + dir + s.topicHrefs[i] + '">' + t + '</a>';
     return '<span class="topic-tag' + (on ? '' : ' off') + '">' + t + '</span>';
   }).join('');
 
@@ -317,7 +324,7 @@ subjects.forEach(function(s) {
       '<div class="subj-badge">' + (s.live ? 'Available' : 'Coming Soon') + '</div>' +
     '</div>' +
     '<div>' +
-      '<div class="subj-name-or">' + s.name + '</div>' +
+      (s.live ? '<a class="subj-name-or pp-stretch" href="' + s.href + '">' + s.name + '</a>' : '<div class="subj-name-or">' + s.name + '</div>') +
       '<div class="subj-name-en">' + s.eng + '</div>' +
     '</div>' +
     '<div class="subj-book">📚 ' + s.book + '</div>' +

@@ -110,6 +110,8 @@ C:\Users\prito\Documents\pathapadha\
 - `assets/css/pp.css` refines existing markup; pages keep their inline styles as a fallback.
 - Add it to pages with `node _build/apply-theme.js <folder>` (idempotent, marked `<!-- pp-theme -->`).
 - Bump `VERSION` in `_build/apply-theme.js` to bust caches after big CSS/JS changes.
+- Site search + homepage shortcuts read `assets/js/pp-index.js`. Re-run `node _build/build-index.js` after adding, renaming or retitling pages.
+- `pp.js` keeps the last 6 visited topics in localStorage (`pp-recent`) for "Continue where you left off". Nothing leaves the device.
 
 ---
 
