@@ -46,8 +46,8 @@ C:\Users\prito\Documents\pathapadha\
 ├── index.html                        ← Homepage ✅
 ├── CLAUDE.md                         ← This file
 ├── assets\
-│   └── css\
-│       └── global.css                ← TODO: extract shared styles
+│   ├── css\pp.css                   ← Shared v2 theme layer (loaded after each page's inline <style>)
+│   └── js\pp.js                     ← Shared page enhancements (sticky offsets, reveal, star bump)
 │
 ├── class-1\
 │   ├── index.html                    ← Class 1 hub ✅
@@ -105,6 +105,11 @@ C:\Users\prito\Documents\pathapadha\
 --eng-c:   #43AA8B;  --eng-bg:   #EDFAF4;
 --evs-c:   #F9C74F;  --evs-bg:   #FFFBEC;
 ```
+
+### Shared theme (v2)
+- `assets/css/pp.css` refines existing markup; pages keep their inline styles as a fallback.
+- Add it to pages with `node _build/apply-theme.js <folder>` (idempotent, marked `<!-- pp-theme -->`).
+- Bump `VERSION` in `_build/apply-theme.js` to bust caches after big CSS/JS changes.
 
 ---
 
