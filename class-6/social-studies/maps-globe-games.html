@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- REVIEW NEEDED -->
-<title>ଖାଦ୍ୟ ଓ ପୋଷଣ ଖେଳ — ଷଷ୍ଠ ଶ୍ରେଣୀ — ପାଠପଢ଼ା</title>
+<title>ମାନଚିତ୍ର ଓ ଭୂଗୋଳ ଖେଳ — ଷଷ୍ଠ ଶ୍ରେଣୀ — ପାଠପଢ଼ା</title>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Noto+Sans+Oriya:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#111;--soft:#555;--light:#888;--bg:#fff;--off:#F7F7F5;--border:#EBEBEB;--c:#7B5EA7;--cbg:#F3EDFF;--green:#43AA8B;--greenbg:#EDFAF4;--yellow:#F9C74F;--blue:#3A86FF;--bluebg:#EEF4FF;--red:#E63946;--redbg:#FFF0F1;--font:'Nunito',sans-serif;--font-or:'Noto Sans Oriya',serif}
@@ -76,13 +76,14 @@ footer{border-top:1px solid var(--border);padding:24px 48px;display:flex;align-i
 <nav>
   <a href="../../index.html" class="logo"><div class="logo-emoji">📖</div><div class="logo-text"><!-- REVIEW NEEDED --><span class="logo-odia">ପାଠପଢ଼ା</span><span class="logo-url">pathapadha.com</span></div></a>
   <!-- REVIEW NEEDED -->
-  <div class="breadcrumb"><a href="../../index.html">Home</a> › <a href="../index.html">Class 6</a> › <a href="index.html">ବିଜ୍ଞାନ</a> › <span>ଖାଦ୍ୟ ଖେଳ</span></div>
+  <div class="breadcrumb"><a href="../../index.html">Home</a> › <a href="../index.html">Class 6</a> › <a href="index.html">ସମାଜ ଅଧ୍ୟୟନ</a> › <span>ମାନଚିତ୍ର ଓ ଭୂଗୋଳ ଖେଳ</span></div>
 </nav>
 <div class="star-bar"><div class="star-display"><span class="star-count" id="starCount">0</span><span style="font-size:1.4rem">⭐</span><span class="star-label">Stars earned</span></div><div class="progress-wrap"><div class="progress-label">Overall progress</div><div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div></div><div class="games-done" id="gamesDone">0 / 4 games done</div></div>
 <!-- REVIEW NEEDED -->
-<div class="page-hero"><h1>ଖାଦ୍ୟ ଓ ପୋଷଣ ଖେଳ 🎮</h1><p>4 fun games to practise Food & Nutrition — earn ⭐ for every correct answer!</p></div>
+<!-- REVIEW NEEDED -->
+<div class="page-hero"><h1>ମାନଚିତ୍ର ଓ ଭୂଗୋଳ ଖେଳ 🎮</h1><p>4 fun games to practise Maps &amp; Globe — earn ⭐ for every correct answer!</p></div>
 <hr class="divider">
-<section class="game-section" id="game1"><div class="game-header"><div class="game-icon">🔗</div><div><!-- REVIEW NEEDED --><div class="game-title">Game 1 — ମିଳାଅ</div><div class="game-subtitle">Match nutrient to its function.</div></div><div class="game-stars-possible">Up to 5 ⭐</div></div><div class="match-grid"><div class="match-col"><div class="match-col-label">Column A</div><div id="matchLeft"></div></div><div class="match-col"><div class="match-col-label">Column B</div><div id="matchRight"></div></div></div><div style="margin-top:20px;font-size:0.85rem;font-weight:700;color:var(--light)" id="matchStatus"></div></section>
+<section class="game-section" id="game1"><div class="game-header"><div class="game-icon">🔗</div><div><!-- REVIEW NEEDED --><div class="game-title">Game 1 — ମିଳାଅ</div><div class="game-subtitle">Match each item with its pair.</div></div><div class="game-stars-possible">Up to 5 ⭐</div></div><div class="match-grid"><div class="match-col"><div class="match-col-label">Column A</div><div id="matchLeft"></div></div><div class="match-col"><div class="match-col-label">Column B</div><div id="matchRight"></div></div></div><div style="margin-top:20px;font-size:0.85rem;font-weight:700;color:var(--light)" id="matchStatus"></div></section>
 <hr class="game-divider">
 <section class="game-section" id="game2"><div class="game-header"><div class="game-icon">❓</div><div><!-- REVIEW NEEDED --><div class="game-title">Game 2 — କୁଇଜ୍</div><div class="game-subtitle">Pick the correct answer.</div></div><div class="game-stars-possible">Up to 5 ⭐</div></div><div id="quizContainer"></div><button class="quiz-next" id="quizNextBtn" onclick="nextQuiz()">Next Question →</button></section>
 <hr class="game-divider">
@@ -91,7 +92,7 @@ footer{border-top:1px solid var(--border);padding:24px 48px;display:flex;align-i
 <section class="game-section" id="game4"><div class="game-header"><div class="game-icon">✅</div><div><!-- REVIEW NEEDED --><div class="game-title">Game 4 — ଠିକ୍ କି ଭୁଲ</div><div class="game-subtitle">Is this true or false?</div></div><div class="game-stars-possible">Up to 5 ⭐</div></div><div id="tfContainer"></div><button class="quiz-next" id="tfNextBtn" onclick="nextTF()">Next Question →</button></section>
 <!-- REVIEW NEEDED -->
 <div class="results-banner" id="resultsBanner"><div class="results-emoji" id="resultsEmoji">🏆</div><div class="results-title" id="resultsTitle">ବହୁତ ଭଲ!</div><div class="results-score" id="resultsScore"></div><div class="results-stars" id="resultsStars"></div><button class="results-retry" onclick="location.reload()">ପୁଣି ଖେଳ 🔄</button></div>
-<footer><!-- REVIEW NEEDED --><span class="footer-logo">ପାଠପଢ଼ା</span><span class="footer-copy">Class 6 · ବିଜ୍ଞାନ · ଖାଦ୍ୟ ଓ ପୋଷଣ · Free forever</span></footer>
+<footer><!-- REVIEW NEEDED --><span class="footer-logo">ପାଠପଢ଼ା</span><span class="footer-copy">Class 6 · Social Studies · ମାନଚିତ୍ର ଓ ଭୂଗୋଳ · Free forever</span></footer>
 <script>
 var totalStars=0,gamesCompleted=0,totalGames=4;function addStars(n,el){totalStars+=n;document.getElementById("starCount").textContent=totalStars;updateProgress();for(var i=0;i<n;i++){(function(idx){setTimeout(function(){var pop=document.createElement("div");pop.className="star-pop";pop.textContent="\u2B50";if(el){var r=el.getBoundingClientRect();pop.style.left=(r.left+r.width/2)+"px";pop.style.top=r.top+"px"}else{pop.style.left=(window.innerWidth/2)+"px";pop.style.top=(window.innerHeight/2)+"px"}document.body.appendChild(pop);setTimeout(function(){pop.remove()},1000)},idx*150)})(i)}}
 function completeGame(){gamesCompleted++;updateProgress();if(gamesCompleted>=totalGames)showResults()}
